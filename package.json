@@ -1,6 +1,6 @@
 {
   "name": "curve-lab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bonding-curve simulator and design tool for token launchpads.",
   "type": "module",
   "license": "MIT",

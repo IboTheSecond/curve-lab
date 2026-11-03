@@ -1,8 +1,12 @@
+<img src="assets/camel.svg" width="80">
+
 # curve-lab
 
 An open-source bonding-curve simulator and design tool for token launchpads.
 Dependency-free JavaScript, exact integer (BigInt) trade math, a float fast path
-for charts, a CLI, and a static web app. MIT licensed.
+for charts, a CLI, and a static web app. MIT licensed. It is chain-agnostic: the math applies to a launchpad on any chain, with Quai as the showcase.
+
+Live demo: https://curve.hartii.org
 
 curve-lab is arithmetic on the parameters you choose. It makes no forecasts and
 gives no advice about any token.
@@ -131,3 +135,5 @@ Options: `--curve cp|linear|exp --supply --sale-bps --fee-bps --vquai --vtoken-m
 ## License
 
 MIT, Hartii Labs 2026. Built by Hartii Labs, hartiilabs.com.
+
+Built by Hartii Labs. Want it built for you? https://hartiilabs.com/build
