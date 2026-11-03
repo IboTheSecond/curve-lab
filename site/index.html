@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curve-lab: bonding-curve design tool</title>
+<meta name="description" content="Open-source bonding-curve simulator for token launchpads. Constant-product, linear and exponential curves, fee splits, graduation.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="curve-lab"><span class="mark" aria-hidden="true"></span>curve-lab</a>
+    <a class="gh" href="https://github.com/IboTheSecond/curve-lab" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Design a launchpad curve.<br><em>See every number.</em></h1>
+    <p>A bonding-curve simulator for token launchpads. Tune a curve, split the fees, set a graduation target, then try trades against exact integer math. Nothing here is a forecast.</p>
+  </section>
+
+  <div class="layout">
+    <aside class="panel controls" aria-label="Parameters">
+      <h2>Parameters</h2>
+
+      <div class="field">
+        <span class="lab" id="curveLab">Curve</span>
+        <div class="seg" role="radiogroup" aria-labelledby="curveLab" id="curveSeg">
+          <button type="button" role="radio" data-curve="cp" aria-checked="true">Constant product</button>
+          <button type="button" role="radio" data-curve="linear" aria-checked="false">Linear</button>
+          <button type="button" role="radio" data-curve="exp" aria-checked="false">Exponential</button>
+        </div>
+      </div>
+
+      <div class="field"><label for="supplyExp">Total supply <output id="o_supplyExp"></output></label>
+        <input type="range" id="supplyExp" min="6" max="12" step="1" value="9"></div>
+      <div class="field"><label for="saleBps">Sold on curve <output id="o_saleBps"></output></label>
+        <input type="range" id="saleBps" min="1000" max="10000" step="100" value="8000"></div>
+
+      <div class="grp" data-for="cp">
+        <div class="field"><label for="vQuai">Virtual QUAI reserve <output id="o_vQuai"></output></label>
+          <input type="range" id="vQuai" min="1" max="500" step="1" value="30"></div>
+        <div class="field"><label for="vMult">Virtual token multiple <output id="o_vMult"></output></label>
+          <input type="range" id="vMult" min="105" max="300" step="1" value="135"></div>
+      </div>
+      <div class="grp" data-for="linear exp" hidden>
+        <div class="field"><label for="p0Exp">Start price <output id="o_p0Exp"></output></label>
+          <input type="range" id="p0Exp" min="-10" max="-2" step="0.05" value="-7.5"></div>
+        <div class="field"><label for="p1Exp">End price <output id="o_p1Exp"></output></label>
+          <input type="range" id="p1Exp" min="-9" max="0" step="0.05" value="-6.4"></div>
+      </div>
+
+      <h3>Fees</h3>
+      <div class="field"><label for="feeBps">Trade fee <output id="o_feeBps"></output></label>
+        <input type="range" id="feeBps" min="0" max="1000" step="5" value="100"></div>
+      <div class="field"><label for="splitPlatform">Platform share <output id="o_splitPlatform"></output></label>
+        <input type="range" id="splitPlatform" min="0" max="10000" step="100" value="5000"></div>
+      <div class="field"><label for="splitCreator">Creator share <output id="o_splitCreator"></output></label>
+        <input type="range" id="splitCreator" min="0" max="10000" step="100" value="2500"></div>
+      <div class="field"><label for="splitTreasury">Treasury share <output id="o_splitTreasury"></output></label>
+        <input type="range" id="splitTreasury" min="0" max="10000" step="100" value="2500"></div>
+      <p class="note" id="splitNote" role="status"></p>
+
+      <h3>Graduation</h3>
+      <div class="field"><label for="target">Target (QUAI raised) <output id="o_target"></output></label>
+        <input type="range" id="target" min="1" max="1000" step="1" value="85"></div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="copySheet">Copy design sheet</button>
+        <label class="chk"><input type="checkbox" id="compare"> Compare all three curves</label>
+      </div>
+      <p class="note" id="copyNote" role="status"></p>
+    </aside>
+
+    <section class="stage" aria-label="Results">
+      <div class="panel">
+        <div class="ph"><h2>Price vs tokens sold</h2><span class="legend" id="legend1"></span></div>
+        <canvas id="chartPrice" role="img" aria-label="Price against tokens sold, with the graduation line"></canvas>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>Market cap vs QUAI in</h2></div>
+        <canvas id="chartCap" role="img" aria-label="Market cap against QUAI paid in"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h2>Derived</h2></div>
+        <dl class="kv" id="derived"></dl>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h2>Trade sandbox</h2><span class="legend">exact integer math</span></div>
+        <div class="seg small" role="radiogroup" aria-label="Side" id="sideSeg">
+          <button type="button" role="radio" data-side="buy" aria-checked="true">Buy</button>
+          <button type="button" role="radio" data-side="sell" aria-checked="false">Sell</button>
+        </div>
+        <div class="trade">
+          <label for="amount" id="amountLab">QUAI to spend</label>
+          <input type="text" inputmode="decimal" id="amount" value="10" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="note" id="tradeErr" role="status"></p>
+        <dl class="kv" id="quote"></dl>
+        <div class="actions">
+          <button type="button" class="btn" id="apply">Apply trade</button>
+          <button type="button" class="btn ghost" id="reset">Reset curve</button>
+        </div>
+        <dl class="kv" id="position"></dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>Educational tool. Outputs are arithmetic on the parameters you set, not forecasts or advice.</p>
+  <p>Built by Hartii Labs, <a href="https://hartiilabs.com" rel="noopener">hartiilabs.com</a> &middot; <a href="https://github.com/IboTheSecond/curve-lab" rel="noopener">github.com/IboTheSecond/curve-lab</a> &middot; MIT</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
