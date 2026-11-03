@@ -1,0 +1,22 @@
+{
+  "name": "curve-lab",
+  "version": "0.1.0",
+  "description": "Bonding-curve simulator and design tool for token launchpads.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hartiilabs",
+  "repository": { "type": "git", "url": "git+https://github.com/IboTheSecond/curve-lab.git" },
+  "homepage": "https://github.com/IboTheSecond/curve-lab",
+  "bin": { "curve": "bin/curve.js" },
+  "exports": {
+    "./curves": "./lib/curves.js",
+    "./fees": "./lib/fees.js"
+  },
+  "files": ["lib", "bin", "site"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "sync": "node scripts/sync-site.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
